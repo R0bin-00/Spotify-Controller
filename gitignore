@@ -7,6 +7,12 @@ cover_cache/
 wallpaper_*.jpg
 *.log
 .write_test
+now_playing.txt
+recent_songs.txt
+
+# Updater temp files
+*.new
+*.old
 
 # Python
 __pycache__/
