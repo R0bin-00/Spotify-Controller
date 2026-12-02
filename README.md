@@ -1,12 +1,6 @@
 <p align="center">
- <img width="150" height="150" alt="icon" src="https://github.com/user-attachments/assets/374265cc-e913-49b4-a784-19160b933fc1" />
-
-
-
-
-
-
-
+  <img width="150" height="150" alt="icon" src="https://github.com/user-attachments/assets/374265cc-e913-49b4-a784-19160b933fc1" />
+</p>
 
 # Spotify Controller
 
@@ -16,10 +10,10 @@ A compact Windows desktop app for controlling Spotify with global hotkeys, a cle
 
 ## Videos
 
--  [Showcase](https://www.youtube.com/watch?v=LV511ti0lhU)
--  [Spotify Tab Setup (Like Hotkey, Playlist & Exact Matching)](https://www.youtube.com/watch?v=MhF1Db33KJY)
--  [Twitch Tab Setup (Chat Bot & Song Requests)](https://www.youtube.com/watch?v=nwztLMYJMHM)
--  [Discord](https://discord.gg/QW6yr9AH9H)
+- [Showcase](https://www.youtube.com/watch?v=LV511ti0lhU)
+- [Spotify Tab Setup (Like Hotkey, Playlist & Exact Matching)](https://www.youtube.com/watch?v=MhF1Db33KJY)
+- [Twitch Tab Setup (Chat Bot & Song Requests)](https://www.youtube.com/watch?v=nwztLMYJMHM)
+- [Discord](https://discord.gg/QW6yr9AH9H)
 
 ## Features
 
@@ -37,18 +31,29 @@ A compact Windows desktop app for controlling Spotify with global hotkeys, a cle
 - **System tray**: minimize to tray, single-instance, optional `--tray` start, start with Windows
 - **OBS overlays**: browser source for the current song in 8 styles (Banner, Banner Pro, Card, Badge, Player Bar, Vinyl, Polaroid, Angelcore) and a separate one for song requests
 - **OBS song files**: optional `now_playing.txt` and `recent_songs.txt` for your own overlays
-- **Performance mode** for slower computers (no animations, wallpaper or lyrics)
+- **Performance mode** for slower computers, in three levels: **Off**, **On** (no animations, wallpaper or lyrics) and **Plus** (see below)
 - **Always on top** option
 - **In-app updates**: check for new versions and install them from the app
 
+## Performance+ (new in 3.5)
+
+Performance+ replaces the normal window with a tiny, lightweight one that only has **Hotkeys** (keyboard and controller) and **Settings**. There are no cover images, animations, wallpaper or history list, so it uses far less RAM and CPU. Only this small window exists: the normal window is not open in the background.
+
+Everything that runs without a window keeps working: hotkeys, controller support, OBS overlay, Twitch bot and song files.
+
+- Switch it under **Settings → Performance mode → Plus**. The app restarts to free everything.
+- To change look, wallpaper, Spotify account or Twitch login, set Performance mode back to **Off**.
+- The **Song history** switch in the Performance+ settings turns the history off completely. Nothing is collected or written to disk then (`recent_songs.txt` stays empty, `now_playing.txt` keeps working).
+
 ## Antivirus warning (false positive)
 
-Some antivirus programs may flag `SpotifyController.exe` as a trojan (for example "Wacatac" or "Trojan.Python.Agent"). This is a **false positive**. It is a known issue with unsigned apps written in Python and packaged with PyInstaller, and with apps that use global hotkeys.
+Some antivirus programs may flag `SpotifyController.exe` as malware (for example "Wacatac", "Trojan.Python.Agent" or a generic "malicious" detection). This is a **false positive**. It is a known issue with unsigned apps written in Python and packaged with PyInstaller, and with apps that use global hotkeys. The app is currently **not code-signed**.
 
 - The app does not run other programs and collects no personal data. It only connects to Spotify, Twitch (if you enable the chat bot), cover art services, lrclib.net (lyrics) and GitHub (version check and updates).
-- You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/46ce75588fdfc0c18a12baa9d142c7cfa81070f9e7b9e860b981dd39aff08775). SHA256 hash: `46ce75588fdfc0c18a12baa9d142c7cfa81070f9e7b9e860b981dd39aff08775`
+- The full source code is in this repository, so you can read exactly what the app does.
+- You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/c7c8a2bec04360be817186d00eea8725aa987b652c79ffd5c3433790b3d8fe34). SHA256 hash of version 3.5: `c7c8a2bec04360be817186d00eea8725aa987b652c79ffd5c3433790b3d8fe34`
 - To verify your download, run `Get-FileHash .\SpotifyController.exe -Algorithm SHA256` in PowerShell and compare the result with the hash above.
-- If your antivirus blocks it, add `SpotifyController.exe` to its exclusions list.
+- If your antivirus blocks it, add `SpotifyController.exe` to its exclusions list. If Windows SmartScreen warns you, click **More info → Run anyway**.
 - I have reported the file to the antivirus vendors as a false positive.
 
 If you are not comfortable running it, please don't.
@@ -61,7 +66,7 @@ If you are not comfortable running it, please don't.
 
 ## Download
 
-1. Go to the [Releases](https://github.com/angelbyte00/Spotify-Hotkey-Controller/releases) page.
+1. Go to the [Releases](https://github.com/R0bin-00/Spotify-Controller/releases) page.
 2. Download `SpotifyController.exe` from the latest release.
 3. Run it. No installation needed.
 
@@ -106,6 +111,7 @@ The bot only runs in your own channel, so there is no channel name to type and n
 - Choose who can request songs (Everyone / Subs & mods / Mods only) and switch song requests on or off with one click in **Settings → Twitch**.
 - The bot writes under your own Twitch account and only needs the `chat:read` and `chat:edit` permissions.
 - Twitch logins expire after 30 days and need a new login.
+- The Twitch login itself is done in the normal window (Performance mode: Off). The bot then keeps running in Performance+ too.
 
 ### OBS overlays
 
@@ -125,7 +131,7 @@ Everything stays on your PC. The app creates these files next to the program (th
 | `settings.json` | Settings, your Spotify credentials / refresh token and your Twitch login |
 | `hotkeys.json` | Your hotkey assignments |
 | `controller.json` | Your controller button assignments |
-| `history.json` | Recently played songs |
+| `history.json` | Recently played songs (not written in Performance+ when "Song history" is off) |
 | `now_playing.txt`, `recent_songs.txt` | Only if "OBS song files" is enabled |
 | `*.log` | Error and debug logs |
 
