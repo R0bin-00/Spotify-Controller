@@ -1,4 +1,4 @@
 {
-    "version": "3.4",
-    "notes": "Clean design with live lyrics, performance mode for slower PCs, tutorial buttons for Twitch and Spotify, volume percentage"
+  "version": "3.5",
+  "notes": "New: Performance+ mode, a tiny lite window with hotkeys & settings only. Optional song history switch. Lower RAM and CPU."
 }
