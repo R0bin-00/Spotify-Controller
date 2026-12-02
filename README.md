@@ -50,7 +50,6 @@ Everything that runs without a window keeps working: hotkeys, controller support
 Some antivirus programs may flag `SpotifyController.exe` as malware (for example "Wacatac", "Trojan.Python.Agent" or a generic "malicious" detection). This is a **false positive**. It is a known issue with unsigned apps written in Python and packaged with PyInstaller, and with apps that use global hotkeys. The app is currently **not code-signed**.
 
 - The app does not run other programs and collects no personal data. It only connects to Spotify, Twitch (if you enable the chat bot), cover art services, lrclib.net (lyrics) and GitHub (version check and updates).
-- The full source code is in this repository, so you can read exactly what the app does.
 - You can check the file yourself on [VirusTotal](https://www.virustotal.com/gui/file/c7c8a2bec04360be817186d00eea8725aa987b652c79ffd5c3433790b3d8fe34). SHA256 hash of version 3.5: `c7c8a2bec04360be817186d00eea8725aa987b652c79ffd5c3433790b3d8fe34`
 - To verify your download, run `Get-FileHash .\SpotifyController.exe -Algorithm SHA256` in PowerShell and compare the result with the hash above.
 - If your antivirus blocks it, add `SpotifyController.exe` to its exclusions list. If Windows SmartScreen warns you, click **More info → Run anyway**.
